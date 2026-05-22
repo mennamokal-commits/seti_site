@@ -1,0 +1,803 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SETI Consultant Trading</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+img{
+max-width:100%;
+display:block;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:18px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.45);
+backdrop-filter:blur(12px);
+z-index:1000;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.logo-circle{
+width:58px;
+height:58px;
+border-radius:50%;
+background:linear-gradient(135deg,#00e5ff,#0077ff);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+font-weight:800;
+color:white;
+box-shadow:0 0 25px rgba(0,229,255,.5);
+}
+
+.logo-text h2{
+font-size:25px;
+font-weight:800;
+}
+
+.logo-text span{
+font-size:14px;
+color:#cfcfcf;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:30px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-size:17px;
+font-weight:500;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:#00e5ff;
+}
+
+.contact-btn{
+padding:14px 28px;
+background:#00e5ff;
+color:#000;
+font-weight:700;
+text-decoration:none;
+border-radius:50px;
+transition:.3s;
+}
+
+.contact-btn:hover{
+transform:translateY(-5px);
+box-shadow:0 0 30px #00e5ff;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:150px 7% 100px;
+gap:60px;
+position:relative;
+overflow:hidden;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+width:500px;
+height:500px;
+background:#00e5ff20;
+filter:blur(120px);
+border-radius:50%;
+top:-100px;
+right:-100px;
+}
+
+.hero-text{
+width:55%;
+z-index:2;
+}
+
+.hero-text h1{
+font-size:78px;
+line-height:1.15;
+margin-bottom:25px;
+font-weight:800;
+}
+
+.hero-text h1 span{
+color:#00e5ff;
+}
+
+.hero-text p{
+font-size:20px;
+line-height:2;
+color:#d5d5d5;
+margin-bottom:40px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.hero-buttons a{
+padding:16px 34px;
+border-radius:50px;
+text-decoration:none;
+font-size:17px;
+font-weight:700;
+transition:.3s;
+}
+
+.primary-btn{
+background:#00e5ff;
+color:#000;
+}
+
+.primary-btn:hover{
+transform:translateY(-6px);
+box-shadow:0 0 30px #00e5ff;
+}
+
+.secondary-btn{
+border:2px solid #00e5ff;
+color:#00e5ff;
+}
+
+.secondary-btn:hover{
+background:#00e5ff;
+color:black;
+}
+
+.hero-image{
+width:42%;
+position:relative;
+z-index:2;
+}
+
+.hero-image img{
+border-radius:35px;
+box-shadow:0 0 50px rgba(0,229,255,.3);
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0px)}
+50%{transform:translateY(-18px)}
+100%{transform:translateY(0px)}
+}
+
+/* GENERAL */
+
+section{
+padding:110px 7%;
+}
+
+.section-title{
+font-size:52px;
+font-weight:800;
+text-align:center;
+margin-bottom:18px;
+}
+
+.section-title span{
+color:#00e5ff;
+}
+
+.section-desc{
+text-align:center;
+max-width:950px;
+margin:auto;
+font-size:19px;
+line-height:2;
+color:#bfbfbf;
+margin-bottom:70px;
+}
+
+/* SERVICES */
+
+.services-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:35px;
+}
+
+.service-card{
+background:#0d1224;
+padding:40px;
+border-radius:28px;
+transition:.4s;
+position:relative;
+overflow:hidden;
+border:1px solid rgba(255,255,255,0.06);
+}
+
+.service-card::before{
+content:'';
+position:absolute;
+width:220px;
+height:220px;
+background:#00e5ff12;
+border-radius:50%;
+top:-90px;
+right:-90px;
+}
+
+.service-card:hover{
+transform:translateY(-12px);
+box-shadow:0 0 35px rgba(0,229,255,.15);
+border-color:#00e5ff;
+}
+
+.service-icon{
+font-size:52px;
+margin-bottom:25px;
+}
+
+.service-card h3{
+font-size:28px;
+margin-bottom:18px;
+}
+
+.service-card p{
+font-size:17px;
+line-height:2;
+color:#d5d5d5;
+}
+
+/* ABOUT */
+
+.about-container{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.about-image img{
+border-radius:30px;
+}
+
+.about-content h2{
+font-size:48px;
+margin-bottom:25px;
+}
+
+.about-content p{
+font-size:18px;
+line-height:2;
+color:#d0d0d0;
+margin-bottom:25px;
+}
+
+.about-boxes{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+margin-top:30px;
+}
+
+.about-box{
+background:#0d1224;
+padding:25px;
+border-radius:22px;
+}
+
+.about-box h4{
+font-size:22px;
+margin-bottom:12px;
+}
+
+.about-box p{
+font-size:15px;
+line-height:1.8;
+}
+
+/* GALLERY */
+
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.gallery-grid img{
+height:260px;
+width:100%;
+object-fit:cover;
+border-radius:25px;
+transition:.4s;
+}
+
+.gallery-grid img:hover{
+transform:scale(1.05);
+}
+
+/* CONTACT */
+
+.contact-wrapper{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+}
+
+.contact-box{
+background:#0d1224;
+padding:45px;
+border-radius:30px;
+}
+
+.contact-box h3{
+font-size:36px;
+margin-bottom:25px;
+}
+
+.contact-box p{
+font-size:17px;
+line-height:2;
+color:#d5d5d5;
+margin-bottom:20px;
+}
+
+.contact-box a{
+color:#00e5ff;
+text-decoration:none;
+}
+
+.contact-form input,
+.contact-form textarea{
+width:100%;
+padding:18px;
+border:none;
+outline:none;
+margin-bottom:20px;
+border-radius:18px;
+background:#111933;
+color:white;
+font-size:16px;
+}
+
+.contact-form button{
+padding:16px 35px;
+border:none;
+border-radius:50px;
+background:#00e5ff;
+font-weight:700;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+.contact-form button:hover{
+transform:translateY(-5px);
+box-shadow:0 0 30px #00e5ff;
+}
+
+.socials{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+margin-top:25px;
+}
+
+.socials a{
+padding:14px 24px;
+background:#111933;
+border-radius:50px;
+text-decoration:none;
+color:white;
+transition:.3s;
+}
+
+.socials a:hover{
+background:#00e5ff;
+color:black;
+}
+
+/* FOOTER */
+
+footer{
+padding:40px 7%;
+background:#03050f;
+text-align:center;
+border-top:1px solid rgba(255,255,255,.05);
+}
+
+footer h2{
+font-size:34px;
+margin-bottom:15px;
+}
+
+footer p{
+font-size:16px;
+line-height:2;
+color:#a9a9a9;
+}
+
+/* MOBILE */
+
+@media(max-width:1000px){
+
+nav ul{
+display:none;
+}
+
+.hero{
+flex-direction:column;
+text-align:center;
+padding-top:160px;
+}
+
+.hero-text,
+.hero-image{
+width:100%;
+}
+
+.hero-text h1{
+font-size:50px;
+}
+
+.hero-text p{
+font-size:18px;
+}
+
+.about-container,
+.contact-wrapper{
+grid-template-columns:1fr;
+}
+
+.about-boxes{
+grid-template-columns:1fr;
+}
+
+.section-title{
+font-size:40px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+<div class="logo-circle">SC</div>
+
+<div class="logo-text">
+<h2>SETI</h2>
+<span>Consultant Trading</span>
+</div>
+</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<a href="mailto:info.setitrade@gmail.com" class="contact-btn">
+Contact Us
+</a>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-text">
+
+<h1>
+Smart <span>Cybersecurity</span>
+& Digital Infrastructure
+Solutions
+</h1>
+
+<p>
+SETI Consultant Trading is an Egyptian technology startup specialized in Cybersecurity, Enterprise Networking, AI Automation, Infrastructure Solutions, Data Protection, and Smart Digital Transformation.
+
+We help startups and businesses build secure, scalable, and intelligent systems.
+</p>
+
+<div class="hero-buttons">
+<a href="#services" class="primary-btn">Explore Services</a>
+<a href="#contact" class="secondary-btn">Get Started</a>
+</div>
+
+</div>
+
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+<h2 class="section-title">
+Our <span>Services</span>
+</h2>
+
+<p class="section-desc">
+Professional technology solutions for SMEs, startups, and enterprise businesses.
+</p>
+
+<div class="services-grid">
+
+<div class="service-card">
+<div class="service-icon">🛡️</div>
+<h3>Cybersecurity</h3>
+<p>
+Advanced penetration testing, security audits, vulnerability assessment, and smart cyber protection systems.
+</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🌐</div>
+<h3>Enterprise Networking</h3>
+<p>
+Building secure enterprise-grade networks, fiber systems, server rooms, and smart connectivity infrastructure.
+</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🤖</div>
+<h3>AI Automation</h3>
+<p>
+AI-powered workflow automation systems for marketing, customer management, and operations.
+</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">☁️</div>
+<h3>Cloud Systems</h3>
+<p>
+Scalable cloud integration, hosting solutions, backup systems, and online digital platforms.
+</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">⚙️</div>
+<h3>Managed Maintenance</h3>
+<p>
+24/7 technical support, infrastructure monitoring, maintenance, and performance optimization.
+</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">💻</div>
+<h3>Hardware Supply</h3>
+<p>
+Professional enterprise hardware solutions and business-grade infrastructure equipment.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="about-container">
+
+<div class="about-image">
+<img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+<div class="about-content">
+
+<h2>
+About SETI
+</h2>
+
+<p>
+SETI Consultant Trading is a modern Egyptian technology company focused on cybersecurity, smart infrastructure, enterprise networking, and AI transformation.
+</p>
+
+<p>
+Our mission is helping businesses grow securely through innovative technologies, intelligent systems, and scalable digital solutions.
+</p>
+
+<div class="about-boxes">
+
+<div class="about-box">
+<h4>Innovation</h4>
+<p>Modern technologies and AI-powered solutions for future-ready businesses.</p>
+</div>
+
+<div class="about-box">
+<h4>Security</h4>
+<p>Enterprise-grade cybersecurity and data protection systems.</p>
+</div>
+
+<div class="about-box">
+<h4>Support</h4>
+<p>Professional technical support and infrastructure maintenance.</p>
+</div>
+
+<div class="about-box">
+<h4>Growth</h4>
+<p>Helping startups and SMEs scale using smart automation.</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+<h2 class="section-title">
+Technology <span>Gallery</span>
+</h2>
+
+<p class="section-desc">
+Infrastructure systems, cybersecurity environments, AI technologies, and digital transformation.
+</p>
+
+<div class="gallery-grid">
+
+<img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop">
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<h2 class="section-title">
+Contact <span>Us</span>
+</h2>
+
+<p class="section-desc">
+Let’s build secure and intelligent business systems together.
+</p>
+
+<div class="contact-wrapper">
+
+<div class="contact-box">
+
+<h3>Company Information</h3>
+
+<p>
+SETI Consultant Trading<br>
+Hadayek El Kobba - Cairo - Egypt
+</p>
+
+<p>
+Email:<br>
+<a href="mailto:info.setitrade@gmail.com">
+info.setitrade@gmail.com
+</a>
+</p>
+
+<div class="socials">
+
+<a href="https://www.facebook.com/SetiConsultantTrading" target="_blank">
+Facebook
+</a>
+
+<a href="https://www.instagram.com/seti_co_tec" target="_blank">
+Instagram
+</a>
+
+<a href="https://www.linkedin.com/in/seticonsultant-trading-0b18b188/" target="_blank">
+LinkedIn
+</a>
+
+</div>
+
+</div>
+
+<div class="contact-box">
+
+<h3>Send Message</h3>
+
+<form class="contact-form">
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Your Email">
+
+<input type="text" placeholder="Company Name">
+
+<textarea rows="6" placeholder="Write Your Message"></textarea>
+
+<button type="submit">
+Send Message
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>SETI Consultant Trading</h2>
+
+<p>
+Cybersecurity • Infrastructure • AI Automation • Enterprise Networking
+</p>
+
+<p>
+© 2026 SETI Consultant Trading — All Rights Reserved.
+</p>
+
+</footer>
+
+</body>
+</html>
